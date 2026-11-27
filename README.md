@@ -53,69 +53,90 @@ Socket programming finds applications in various domains, including web developm
 4.	Networked Games: Online multiplayer games rely on socket programming to facilitate communication between game clients and servers.
 5.	RPC mechanisms: which allow processes to execute code on a remote server, often use socket programming for communication.
 
-#Program:
+## Algorithm:
 
-CLIENT:
+1. Start the program.
+2. Create a socket using the socket() function.
+3. Assign the IP address and port number to the server.
+4. Bind the server socket using the bind() function.
+5. Listen for client connections using the listen() function.
+6. The client creates a socket and connects to the server using the connect() function.
+7. Accept the client connection using the accept() function.
+8. The client sends data to the server using the send() function.
+9. The server receives the data using the recv() function.
+10. The server sends a response to the client using the send() function.
+11. The client receives and displays the response using the recv() function.
+12. Close both client and server sockets using the close() function.
+13. Stop the program.
 
+## server client code:
+
+```
 import socket
 
-Create a socket object
-client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-Connect to the server
-client_socket.connect(('localhost', 8000))
-
-Print the client's socket name
-print(f"Client connected from: {client_socket.getsockname()}")
-
-Receive a message from the server
-server_message = client_socket.recv(1024).decode()
-print(f"Received from server: {server_message}")
-
-Send a message to the server
-client_socket.send("Acknowledgement received from the client.".encode())
-
-Close the connection
-client_socket.close()
-
-SERVER:
-
-import socket
-
-Create a socket object
+# Create socket
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-Bind the socket to the host and port
-server_socket.bind(('localhost', 8000))
+# Bind socket to IP and port
+host = '127.0.0.1'
+port = 12345
+server_socket.bind((host, port))
 
-Listen for incoming connections (max 1 connection)
+# Listen for connections
 server_socket.listen(1)
-print("Server is waiting for a connection...")
+print("Server is waiting for connection...")
 
-Accept the connection
+# Accept client connection
 conn, addr = server_socket.accept()
-print(f"Connected by {addr}")
+print("Connected to:", addr)
 
-Send a message to the client
-conn.send("Hello from the server!".encode())
+# Receive data from client
+data = conn.recv(1024).decode()
+print("Client says:", data)
 
-Receive a message from the client
-data = conn.recv(1024)
-print(f"Received from client: {data.decode()}")
+# Send response to client
+message = "Hello Client, message received!"
+conn.send(message.encode())
 
-Close the connection
+# Close connection
 conn.close()
 server_socket.close()
 
-#Output:
+```
 
-CLIENT:
+## client server socket:
 
-<img width="881" height="154" alt="Screenshot 2026-03-11 102339" src="https://github.com/user-attachments/assets/f619d6b3-a5b1-46ec-a03c-dc1700b82945" />
+```
+import socket
 
-SERVER:
+# Create socket
+client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-<img width="889" height="154" alt="Screenshot 2026-03-11 102354" src="https://github.com/user-attachments/assets/33bbcd21-5616-4697-a6e3-6bdf56c1ca95" />
+# Connect to server
+host = '127.0.0.1'
+port = 12345
+client_socket.connect((host, port))
+
+# Send message to server
+message = "Hello Server!"
+client_socket.send(message.encode())
+
+# Receive response from server
+data = client_socket.recv(1024).decode()
+print("Server says:", data)
+
+# Close socket
+client_socket.close()
+```
+
+## server output:
+
+<img width="1900" height="976" alt="image" src="https://github.com/user-attachments/assets/5712c641-9e41-416a-8ad7-bf3a053aad04" />
+
+## client output:
+
+<img width="1907" height="839" alt="image" src="https://github.com/user-attachments/assets/92f18dc8-df43-4c0b-b1e5-df50c045fe42" />
 
 ## Result:
-Thus the study of Socket Programming Completed Successfully
+
+Thus, the study of socket programming completed successfully.
